@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Астрея — Сезоны</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000; color: white;
+            font-family: 'Inter', sans-serif;
+            height: 100vh; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+
+        /* БАННЕР АСТРЕИ */
+        .header-banner {
+            width: 100%;
+            height: 45vh; 
+            background: url('img/astrea-banner.png') center/cover no-repeat; /* Убедись, что картинка в папке img */
+            border-bottom: 2px solid #6366f1; /* Индиго акцент */
+            flex-shrink: 0;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .description {
+            font-size: clamp(16px, 3vh, 24px);
+            font-weight: 700;
+            margin-bottom: 6vh;
+            max-width: 800px;
+        }
+
+        .seasons-grid {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .season-link {
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease; /* Только увеличение */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* УВЕЛИЧЕНИЕ БЕЗ СВЕЧЕНИЯ */
+        .season-link:hover {
+            transform: scale(1.15);
+        }
+
+        .season-title {
+            font-size: clamp(32px, 7vh, 70px);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .status {
+            font-size: clamp(12px, 2vh, 18px);
+            color: #888;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .back-link {
+            margin-top: 8vh;
+            padding: 10px 25px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner"></div>
+
+    <main class="main-content">
+        <p class="description">История от автора Елены уже в Клубе Романтики!</p>
+        
+        <div class="seasons-grid">
+            <a href="404.html" class="season-link">
+                <h2 class="season-title">1 сезон</h2>
+                <span class="status">В разработке</span>
+            </a>
+            
+            <a href="404.html" class="season-link">
+                <h2 class="season-title">2 сезон</h2>
+                <span class="status">В разработке</span>
+            </a>
+            
+            <a href="404.html" class="season-link">
+                <h2 class="season-title">3 сезон</h2>
+                <span class="status">В разработке</span>
+            </a>
+        </div>
+
+        <a href="index.html" class="back-link">← К списку историй</a>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romance Club — Главная</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Jomolhari&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000; color: white;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth; overflow-x: hidden;
+        }
+
+        .header {
+            display: flex; justify-content: center;
+            width: 100%; position: fixed; top: 0; z-index: 1000;
+        }
+
+        .nav-menu {
+            background: linear-gradient(90deg, #8A27F3 0%, #E352FF 100%);
+            padding: 10px 40px; border-radius: 0 0 30px 30px;
+        }
+
+        .nav-menu a { color: white; text-decoration: none; margin: 0 20px; font-size: 20px; font-weight: bold; }
+
+        .screen {
+            width: 100vw; height: 100vh;
+            position: relative; display: flex;
+            flex-direction: column; overflow: hidden;
+        }
+
+        /* ЭКРАН 1: ГЛАВНЫЙ */
+        #screen-main { justify-content: center; align-items: center; z-index: 2; }
+        
+        .main-bg-img {
+            position: absolute; bottom: 0; right: 0;
+            width: auto; height: 100vh;
+            z-index: 1; pointer-events: none;
+            object-fit: cover;
+        }
+
+        .hero { z-index: 10; text-align: center; padding: 20px; }
+        
+        .main-title {
+            font-family: 'Jomolhari', serif; font-size: clamp(50px, 12vw, 149px);
+            margin: 0; text-shadow: 0 0 30px rgba(138, 39, 243, 0.8);
+        }
+
+        .subtitle { font-size: clamp(20px, 4vw, 49px); margin: 10px 0 40px; }
+
+        .info-block {
+            max-width: 800px; width: 90%; margin: 0 auto; text-align: left;
+            padding: 35px; background: rgba(0, 0, 0, 0.6);
+            border-radius: 30px; border: 1px solid rgba(227, 82, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ЭКРАН 2: ВЫБОР ИСТОРИИ */
+        #screen-carousel {
+            justify-content: center; align-items: center;
+            background-image: url('img/bg-card1.png');
+            background-size: cover; background-position: center;
+            transition: background-image 0.2s ease-in-out;
+            z-index: 1;
+        }
+
+        .carousel-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); z-index: 1;
+        }
+
+        .carousel-title {
+            font-family: 'Jomolhari', serif; font-size: clamp(30px, 6vw, 60px);
+            z-index: 10; margin-bottom: 50px; text-shadow: 0 0 20px #000;
+        }
+
+        .carousel-container { display: flex; gap: 40px; z-index: 10; padding: 20px; }
+
+        .story-card {
+            width: 280px; height: 420px; border-radius: 30px;
+            border: 4px solid #D020F0; background-size: cover;
+            background-position: center; 
+            transition: all 0.4s ease-in-out;
+            cursor: pointer; position: relative;
+            box-shadow: 0 0 15px rgba(138, 39, 243, 0.2); 
+            text-decoration: none;
+        }
+
+        .story-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 0 30px #E352FF, 0 0 60px rgba(227, 82, 255, 0.8);
+            border-color: #E352FF;
+            z-index: 20;
+        }
+
+        .card-1 { background-image: url('img/card1.png'); }
+        .card-2 { background-image: url('img/card2.png'); }
+        .card-3 { background-image: url('img/card3.png'); }
+
+        /* ЭКРАН 3: АНКЕТЫ */
+        #screen-profiles {
+            background: linear-gradient(180deg, #000 0%, #1a082e 100%);
+            justify-content: center; align-items: center;
+        }
+
+        .profile-slider {
+            display: flex; gap: 30px; width: 95%; overflow-x: auto;
+            padding: 50px 20px; scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .profile-slider::-webkit-scrollbar { display: none; }
+
+        .profile-card {
+            flex: 0 0 700px; height: 450px;
+            background: rgba(20, 10, 35, 0.8);
+            border-radius: 40px; border: 2px solid rgba(138, 39, 243, 0.3);
+            display: flex; align-items: center;
+            scroll-snap-align: center; transition: 0.5s;
+            position: relative; overflow: hidden;
+        }
+
+        .profile-info { flex: 1; padding: 40px; z-index: 10; text-align: left; }
+        .profile-info h3 { font-size: 38px; color: #E352FF; margin: 0; }
+        .profile-tag { color: #8A27F3; font-weight: bold; text-transform: uppercase; }
+        .profile-info p { font-size: 18px; color: #ccc; margin: 15px 0; }
+        .profile-info ul { list-style: none; padding: 0; }
+        .profile-info ul li { margin-bottom: 8px; font-size: 16px; color: #fff; }
+
+        .profile-img {
+            width: 350px; height: 100%; object-fit: cover;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
+        }
+
+        .scroll-hint { color: #E352FF; font-weight: bold; margin-top: 10px; animation: blink 2s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav-menu">
+            <a href="#screen-profiles">Анкеты</a>
+            <a href="#screen-carousel">Гайды</a>
+        </nav>
+    </header>
+
+    <div class="screen" id="screen-main">
+        <img src="bg1.png" class="main-bg-img">
+        <main class="hero">
+            <h1 class="main-title">Romance club</h1>
+            <h2 class="subtitle">Прохождения, гайды по игре</h2>
+            <div class="info-block">
+                <p style="color:#E352FF; font-weight:bold;">• Как не тратить алмазы впустую?</p>
+                <p style="color:#E352FF; font-weight:bold;">• Как накопить все статы и достижения в кр?</p>
+                <p style="color:#E352FF; font-weight:bold; margin-bottom:20px;">• Как выйти на ветку и не слететь с неё?</p>
+                <p>Гайды, гибко сочетающие ветку/репутацию/статы и прочие игровые нюансы по каждой из историй помогут вам получить все и сразу! Регулярно публикуем новости Клуба Романтики и держим вас в курсе проходящих ивентов и наступающего обновления. Также на сайте вы сможете найти интервью с авторами и галерею по каждой истории. Мы превратим игру в удовольствие.</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="screen" id="screen-carousel">
+        <div class="carousel-overlay"></div>
+        <h2 class="carousel-title">Выберите Историю</h2>
+        <div class="carousel-container">
+            <a href="story.html" class="story-card card-1" data-bg="img/bg-card1.png"></a>
+            <a href="heaven-secret.html" class="story-card card-2" data-bg="img/bg-card2.png"></a>
+            <a href="astrea.html" class="story-card card-3" data-bg="img/bg-card3.png"></a>
+        </div>
+    </div>
+
+    <section class="screen" id="screen-profiles">
+        <h2 class="carousel-title">Анкеты персонажей</h2>
+        <div class="profile-slider">
+            <div class="profile-card">
+                <div class="profile-info">
+                    <span class="profile-tag">Кали: Пламя Сансары</span>
+                    <h3>Кристиан</h3>
+                    <p><b>Возраст:</b> 30 лет</p>
+                    <ul>
+                        <li>✦ Любит строить планы</li>
+                        <li>✦ Изучает языки</li>
+                        <li>✦ Полезные знакомства</li>
+                    </ul>
+                </div>
+                <img src="img/christian.png" class="profile-img">
+            </div>
+            <div class="profile-card">
+                <div class="profile-info">
+                    <span class="profile-tag">Секрет Небес: Реквием</span>
+                    <h3>Каин</h3>
+                    <p><b>Возраст:</b> 27 лет</p>
+                    <ul>
+                        <li>✦ Любит церкви</li>
+                        <li>✦ Игра на клавишных</li>
+                        <li>✦ Обожает полёт</li>
+                    </ul>
+                </div>
+                <img src="img/kain.png" class="profile-img">
+            </div>
+            <div class="profile-card">
+                <div class="profile-info">
+                    <span class="profile-tag">Песнь о красном Ниле</span>
+                    <h3>Амен</h3>
+                    <p><b>Возраст:</b> 31 год</p>
+                    <ul>
+                        <li>✦ Любит воду с ягодами и мятой</li>
+                        <li>✦ Постоянные тренировки</li>
+                        <li>✦ Военные тактики</li>
+                    </ul>
+                </div>
+                <img src="img/amen.png" class="profile-img">
+            </div>
+        </div>
+        <div class="scroll-hint">Листайте →</div>
+    </section>
+
+    <script>
+        const carousel = document.getElementById('screen-carousel');
+        document.querySelectorAll('.story-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                carousel.style.backgroundImage = `url('${this.getAttribute('data-bg')}')`;
+            });
+        });
+    </script>
+
+</body>
+</html>

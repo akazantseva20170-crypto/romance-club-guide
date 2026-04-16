@@ -1,0 +1,89 @@
+/* Обнуляем отступы браузера */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Фон теперь всегда центрирован и вписан в экран */
+    background: #000 url('../img/bg1.png') no-repeat center center fixed;
+    background-size: cover; 
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden; /* Чтобы не было горизонтальной прокрутки */
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: absolute; /* Чтобы меню было поверх фона и не толкало контент */
+    top: 0;
+}
+
+.nav-menu {
+    background: linear-gradient(90deg, #8A27F3 0%, #E352FF 100%);
+    padding: 15px 50px;
+    border-radius: 0 0 30px 30px;
+    display: flex;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-size: 24px; /* Уменьшили с 49, чтобы было адекватно */
+    font-weight: bold;
+}
+
+/* Контент */
+.hero {
+    text-align: center;
+    padding-top: 150px; /* Отступ сверху, чтобы текст не залез под меню */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-title {
+    font-family: 'Jomolhari', serif;
+    font-size: clamp(60px, 10vw, 120px); /* Умный размер: подстраивается под экран */
+    margin: 0;
+    text-shadow: 0 0 30px rgba(138, 39, 243, 0.8);
+}
+
+.subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+/* Текстовый блок */
+.info-block {
+    max-width: 900px;
+    background: rgba(0, 0, 0, 0.5); /* Полупрозрачный фон, чтобы текст читался на любой картинке */
+    padding: 30px;
+    border-radius: 20px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.list, .description {
+    font-size: 18px; /* Оптимальный размер для чтения */
+    line-height: 1.6;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+}
+
+.list li::before {
+    content: "• ";
+    color: #E352FF;
+    font-weight: bold;
+}

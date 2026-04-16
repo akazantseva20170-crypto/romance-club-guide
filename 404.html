@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка 404 — Romance Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            /* Исправил расширение на .png специально для тебя */
+            background-image: url('img/404-bg.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Немного притеним для атмосферы */
+            z-index: 1;
+        }
+
+        .error-text {
+            font-size: clamp(30px, 5vh, 50px);
+            font-weight: bold;
+            z-index: 10;
+            margin-bottom: 1vh;
+            text-transform: uppercase;
+        }
+
+        .error-number {
+            font-size: clamp(120px, 30vh, 280px);
+            font-weight: 800;
+            z-index: 10;
+            margin: 0;
+            line-height: 0.8;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .main-btn {
+            display: inline-block;
+            margin-top: 5vh;
+            padding: 15px 50px;
+            background: linear-gradient(90deg, #8A27F3 0%, #E352FF 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            border-radius: 40px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(138, 39, 243, 0.3);
+        }
+
+        .main-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(227, 82, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <p class="error-text">Ошибка</p>
+        <h1 class="error-number">404</h1>
+        <a href="index.html" class="main-btn">Главное</a>
+    </div>
+
+</body>
+</html>

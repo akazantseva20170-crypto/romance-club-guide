@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бездушная — 1 Сезон (Гайды)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000; color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+
+        /* ШАПКА */
+        .header-banner {
+            width: 100%;
+            height: 25vh; 
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), #000), url('img/soulless-banner.png') center/cover no-repeat;
+            border-bottom: 2px solid #8A27F3;
+            display: flex; justify-content: center; align-items: center;
+            position: relative; flex-shrink: 0;
+        }
+
+        .home-btn {
+            position: absolute; top: 20px; left: 20px;
+            background: rgba(138, 39, 243, 0.6);
+            padding: 8px 18px; border-radius: 20px;
+            text-decoration: none; color: white;
+            font-size: 14px; border: 1px solid #E352FF;
+            transition: 0.3s; z-index: 1000;
+        }
+        .home-btn:hover { background: #8A27F3; box-shadow: 0 0 10px #E352FF; }
+
+        .slider-container {
+            position: relative; flex-grow: 1;
+            width: 100%; display: flex; justify-content: center;
+            align-items: flex-start; padding: 40px 0;
+            overflow-y: auto;
+        }
+
+        .slide {
+            display: none; flex-direction: column; align-items: center;
+            width: 100%; text-align: center; animation: fadeIn 0.4s ease;
+        }
+        .slide.active { display: flex; }
+
+        .guide-card {
+            background: linear-gradient(180deg, #2A1045 0%, #150822 100%);
+            border-radius: 25px; padding: 40px 30px;
+            width: 90%; max-width: 600px;
+            border: 2px solid #8A27F3;
+            box-shadow: 0 0 40px rgba(138, 39, 243, 0.3);
+            position: relative; box-sizing: border-box;
+        }
+
+        .chapter-badge {
+            background: linear-gradient(90deg, #8A27F3 0%, #E352FF 100%);
+            padding: 12px 25px; border-radius: 40px;
+            font-weight: bold; font-size: clamp(14px, 4vw, 18px);
+            display: inline-block; margin-bottom: -25px;
+            position: relative; z-index: 10;
+        }
+
+        ul { list-style: none; padding: 0; margin-top: 40px; text-align: left; }
+        li {
+            margin-bottom: 15px; font-size: 16px; line-height: 1.4;
+            padding-left: 30px; position: relative;
+            border-bottom: 1px solid rgba(138, 39, 243, 0.2);
+            padding-bottom: 10px;
+        }
+        li::before { content: '✦'; color: #E352FF; position: absolute; left: 0; }
+
+        .nav-arrow {
+            position: fixed; top: 60%; transform: translateY(-50%);
+            background: rgba(138, 39, 243, 0.2); border: 1px solid #8A27F3;
+            color: white; font-size: 24px; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer; z-index: 100; transition: 0.3s;
+        }
+        .nav-arrow:hover { background: #8A27F3; }
+        .arrow-prev { left: 15px; }
+        .arrow-next { right: 15px; }
+        .nav-arrow.hidden { opacity: 0; pointer-events: none; }
+
+        .final-btn {
+            display: inline-block; margin-top: 20px; padding: 12px 35px;
+            background: linear-gradient(90deg, #8A27F3 0%, #E352FF 100%);
+            color: white; text-decoration: none; border-radius: 30px; font-weight: bold;
+        }
+
+        @keyframes fadeIn { from {opacity: 0; transform: scale(0.95);} to {opacity: 1; transform: scale(1);} }
+    </style>
+</head>
+<body>
+
+    <header class="header-banner">
+        <a href="index.html" class="home-btn">🏠 На главную</a>
+    </header>
+
+    <div class="slider-container">
+        <button class="nav-arrow arrow-prev hidden" onclick="changeSlide(-1)">❮</button>
+        <button class="nav-arrow arrow-next" onclick="changeSlide(1)">❯</button>
+
+        <div class="slide active">
+            <div class="chapter-badge">1 сезон х 1 глава: В неизвестность</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Давай, идем! Мы сильнее этих червей! +1 Гордыня</li>
+                    <li>Применить силу (18💎)/Иллюзии (11💎) +1 Мастерство</li>
+                    <li>Выкачать его душу с помощью иллюзий (33💎)</li>
+                    <li>Угрожать ему +1 Гордыня</li>
+                    <li>Сказать ему правду (18💎)</li>
+                    <li>Мужчина / Дотронуться до него</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 2 глава: Меньшее из зол</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Немного наказать его (23💎)</li>
+                    <li>Но это поможет мне научиться (26💎) +2 Мастерство</li>
+                    <li>Покажи мне (44💎)</li>
+                    <li>Улыбнуться +1 Гордыня</li>
+                    <li>Обернуться (8💎)</li>
+                    <li>Очаровательная поза (23💎) +1 Мастерство</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 3 глава: Ошибка</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Сгладить ситуацию (20💎) +2 Мастерство</li>
+                    <li>Улыбнуться +1 Мастерство</li>
+                    <li>Заставь меня (30💎)</li>
+                    <li>Оно не такое интересное как твое +1 Зависть</li>
+                    <li>Направить его руку под платье (50💎) +2 Мастерство</li>
+                    <li>Отель "Орион Люкс", авеню Селестиал 1550</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 4 глава: Закон</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Угрожать ей +1 Гордыня</li>
+                    <li>Пробудить их скрытое желание (49💎) +2 Мастерство</li>
+                    <li>Не двигаться / Дать ему время подумать (9💎)</li>
+                    <li>Ладно. Спрашивайте +1 Гордыня</li>
+                    <li>Объяснись сейчас же! +1 Мастерство</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 5 глава: Связанная со смертным</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Мы устроим жатву? +1 Зависть</li>
+                    <li>Довериться инстинкту (55💎)</li>
+                    <li>Похоже это ты не можешь перестать обо мне думать (12💎)</li>
+                    <li>Сделать соблазнительную фотографию (18💎)</li>
+                    <li>Держу пари у нее/него вкусная душа +1 Гордыня</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 6 глава: Сделка с детективом</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Не бывает настолько чистых душ +1 Зависть</li>
+                    <li>На тебя часто смотрят, когда носишь эти вещи? +1 Мастерство</li>
+                    <li>Почему я? (23💎)</li>
+                    <li>Кто такие эти смертные, чтобы судить? +1 Зависть</li>
+                    <li>Забрать остатки его пиццы (10💎)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 7 глава: Урок третий</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Ладно (96💎) / Перестань играть со мной +1 Зависть</li>
+                    <li>Позвонить Трексио</li>
+                    <li>Мне из этого улыбками не выпутаться +1 Зависть</li>
+                    <li>Сесть на велосипед (20💎)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 8 глава: Тьма другого рода</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Я могу быть очень убедительной за плату (8💎) +2 Мастерство</li>
+                    <li>Почему ты меня бросил/бросила?</li>
+                    <li>Потому что я спасла ей жизнь</li>
+                    <li>Конечно. Почему нет? (30💎)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 9 глава: Невосприимчивость</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Бездействовать +1 Зависть</li>
+                    <li>Разбудить его (18 Мастерства)</li>
+                    <li>Обмануть его (56💎) + кат-сцена</li>
+                    <li>Взять его за руку (18💎)</li>
+                    <li>Открыть дверь (10💎)</li>
+                    <li>Я видела историю ее встреч в SoulSpark..</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-badge">1 сезон х 10 глава: Предательство</div>
+            <div class="guide-card">
+                <ul>
+                    <li>Ты ничего обо мне не знаешь +1 Гордыня</li>
+                    <li>Женщина / Мужчина / Сойдет +1 Гордыня</li>
+                    <li>Манипулировать им/ею (28💎) +2 Мастерство</li>
+                    <li>Позволить ему/ей помочь (6💎)</li>
+                    <li>Как-то об этом не подумала +1 Зависть</li>
+                    <li>Обнять его (143💎) + кат-сцена</li>
+                </ul>
+                <a href="404.html" class="final-btn">Ко 2 сезону →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.arrow-prev');
+        const nextBtn = document.querySelector('.arrow-next');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+
+            if (currentSlide === 0) prevBtn.classList.add('hidden');
+            else prevBtn.classList.remove('hidden');
+
+            if (currentSlide === slides.length - 1) nextBtn.classList.add('hidden');
+            else nextBtn.classList.remove('hidden');
+
+            slides[currentSlide].classList.add('active');
+            window.scrollTo(0, 0); 
+        }
+    </script>
+</body>
+</html>

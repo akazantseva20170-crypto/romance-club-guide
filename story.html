@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бездушная — Сезоны</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .banner {
+            width: 100%;
+            height: 45vh; 
+            background: url('img/soulless-banner.png') center/cover no-repeat;
+            border-bottom: 3px solid #E352FF;
+            flex-shrink: 0;
+        }
+
+        .content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .author-text {
+            font-size: clamp(18px, 2.5vh, 28px);
+            font-weight: bold;
+            margin-bottom: 5vh;
+        }
+
+        .seasons {
+            display: flex;
+            justify-content: center;
+            gap: 5vw;
+            width: 100%;
+        }
+
+        .season-item {
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .season-item:hover {
+            transform: scale(1.1);
+        }
+
+        .s-num {
+            font-size: clamp(40px, 8vh, 80px);
+            font-weight: 800;
+            display: block;
+        }
+
+        .active {
+            text-shadow: 0 0 20px #E352FF, 0 0 40px rgba(227, 82, 255, 0.5);
+        }
+
+        .wait {
+            font-size: clamp(14px, 1.8vh, 18px);
+            color: #666;
+            font-style: italic;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            margin-top: 6vh;
+            padding: 1vh 2.5vw;
+            border: 2px solid #E352FF;
+            color: #E352FF;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: clamp(14px, 1.8vh, 18px);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #E352FF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="banner"></div>
+
+        <main class="content">
+            <p class="author-text">История от автора Wincy уже в Клубе Романтики!</p>
+            
+            <div class="seasons">
+                <a href="soulless-season1.html" class="season-item">
+                    <span class="s-num active">1 сезон</span>
+                </a>
+                
+                <a href="404.html" class="season-item">
+                    <span class="s-num">2 сезон</span>
+                    <span class="wait">В разработке</span>
+                </a>
+                
+                <a href="404.html" class="season-item">
+                    <span class="s-num">3 сезон</span>
+                    <span class="wait">В разработке</span>
+                </a>
+            </div>
+
+            <a href="index.html" class="back-btn">← Назад к историям</a>
+        </main>
+    </div>
+
+</body>
+</html>
